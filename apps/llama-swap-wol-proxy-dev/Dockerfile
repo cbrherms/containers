@@ -17,7 +17,7 @@ RUN mkdir -p /out && \
     CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
     go build -trimpath -ldflags="-s -w" -o /out/wol-proxy ./cmd/wol-proxy
 
-FROM alpine:3.22
+FROM alpine:3.25
 
 RUN apk add --no-cache curl
 
