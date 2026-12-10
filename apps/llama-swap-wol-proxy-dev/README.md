@@ -30,7 +30,8 @@ after the image name override their matching environment variables.
 
 The command runs through `sh -c` as UID/GID `65532:65532`, with the container's
 environment. Mount scripts and provide any executables, credentials, network
-access, or permissions they need; the image contains only Alpine's basic tools.
+access, or permissions they need. Besides Alpine's basic tools, the image
+includes `curl`.
 Commands can run more than once for concurrent requests and must succeed within
 `LS_WOL_TIMEOUT` seconds (default 60). Failure or timeout returns HTTP 502.
 Avoid putting secrets in the command itself, as it may be visible in process

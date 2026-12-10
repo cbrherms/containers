@@ -87,6 +87,9 @@ commandTests:
         value: "0"
     expectedError:
       - "timeout must be greater than 0"
+  - name: wake command tools
+    command: sh
+    args: ["-c", "command -v curl"]
 metadataTest:
   exposedPorts: ["8080"]
   entrypoint: ["/entrypoint.sh"]

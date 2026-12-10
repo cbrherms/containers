@@ -19,6 +19,8 @@ RUN mkdir -p /out && \
 
 FROM alpine:3.22
 
+RUN apk add --no-cache curl
+
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=builder /out/wol-proxy /wol-proxy
 COPY --chmod=0755 entrypoint.sh /entrypoint.sh
